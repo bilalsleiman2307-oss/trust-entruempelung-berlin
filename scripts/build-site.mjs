@@ -1156,7 +1156,6 @@ function ctaHtml(page) {
 
 function inquiryFormHtml(page) {
   const serviceOptions = [
-    page.keyword,
     ...services.map((service) => service.short),
     "Sonstiges",
   ].filter((value, index, list) => list.indexOf(value) === index);
