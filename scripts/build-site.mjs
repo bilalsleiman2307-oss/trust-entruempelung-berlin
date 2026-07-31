@@ -8,7 +8,7 @@ const whatsapp = "493023957118";
 const email = "entruempelung@trust-bm-service.de";
 const formEmail = "entruempelung@trust-bm-service.de";
 // Hier die echte Formspree-Formular-ID eintragen.
-const FORM_ENDPOINT = "https://formspree.io/f/FORMULAR_ID_EINTRAGEN";
+const FORM_ENDPOINT = "https://formspree.io/f/xgogjwpp";
 const assetVersion = "card-label-cleanup-1";
 const phoneDisplay = "030 23957118";
 const phoneHref = `tel:${phone}`;

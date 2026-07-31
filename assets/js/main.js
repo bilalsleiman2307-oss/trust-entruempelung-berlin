@@ -28,7 +28,7 @@ if (mobileSubmenuButton && mobileSubmenu) {
   });
 }
 
-const FORM_ENDPOINT_PLACEHOLDER = "FORMULAR_ID_EINTRAGEN";
+const FORM_ENDPOINT_PLACEHOLDER = "FORM_ENDPOINT_MISSING";
 const MIN_FORM_TIME_MS = 3000;
 const formPageLoadedAt = Date.now();
 
@@ -59,7 +59,7 @@ document.querySelectorAll("[data-static-form]").forEach((form) => {
     }
 
     if (endpoint.includes(FORM_ENDPOINT_PLACEHOLDER)) {
-      console.warn("Formspree endpoint fehlt. Hier die echte Formspree-Formular-ID eintragen.");
+      console.warn("Formspree endpoint fehlt.");
       showFormStatus(
         statusElement,
         "Die Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.",
