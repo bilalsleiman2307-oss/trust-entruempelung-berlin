@@ -1,49 +1,18 @@
-.leistungsseite__kopf,
-.leistungsseite__fuss,
-.leistungsseite__aktionen,
 .leistungsseiten-links {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
   gap: 1rem 1.5rem;
-}
-
-.leistungsseite__kopf {
-  justify-content: space-between;
-  padding-block: 1rem;
-}
-
-.leistungsseite__kopf img {
-  object-fit: contain;
-}
-
-.leistungsseite__hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-  align-items: center;
-  gap: clamp(1.5rem, 5vw, 4rem);
-  padding-block: clamp(1.5rem, 5vw, 4rem);
-}
-
-.leistungsseite__hero p {
-  margin-block: 1rem 1.5rem;
-  font-size: 1.15rem;
-}
-
-.leistungsseite__bild {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 1rem;
+  padding-block: 1.5rem;
 }
 
 .leistungsseite__details {
-  max-width: 46rem;
   display: grid;
   gap: 1.75rem;
-  padding-block: 1rem 3rem;
+}
+
+.leistungsseite__details > section,
+.leistungsseite__details > nav {
+  max-width: 46rem;
 }
 
 .leistungsseite__details h2 {
@@ -52,19 +21,4 @@
 
 .leistungsseite__details ul {
   padding-inline-start: 1.25rem;
-}
-
-.leistungsseite__fuss,
-.leistungsseiten-links {
-  padding-block: 1.5rem;
-}
-
-.leistungsseite__fuss {
-  border-top: 1px solid #d5d9de;
-}
-
-@media (max-width: 720px) {
-  .leistungsseite__hero {
-    grid-template-columns: 1fr;
-  }
 }
