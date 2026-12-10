@@ -34,6 +34,7 @@ t.src='https://www.googletagmanager.com/gtm.js?id='+G;document.head.appendChild(
 <script>(function(){var h=document.documentElement;h.className+=' js';
 var V={entruempelung:1,wohnung:1,haushaltsaufloesung:1,keller:1,messie:1,firma:1,nachlass:1};
 try{var k=h.getAttribute('data-lstg')||(new URLSearchParams(location.search).get('lstg')||'').toLowerCase();h.setAttribute('data-lstg',Object.prototype.hasOwnProperty.call(V,k)?k:'standard')}catch(e){h.setAttribute('data-lstg','standard')}})();</script>
+<meta name="kontakt-endpunkt" content="">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Messie-Räumung Berlin ab 599 € | Trust Entrümpelung Berlin</title>
 <meta name="description" content="Diskrete Räumung stark zugestellter Wohnungen in Berlin. Wir klären vorab, welche Gegenstände bleiben und welche Räume geräumt werden sollen.">
@@ -60,7 +61,7 @@ try{var k=h.getAttribute('data-lstg')||(new URLSearchParams(location.search).get
 <link rel="stylesheet" href="/assets/agentur-angebot/css/consent.css?v=20261127d">
 <script src="https://angebot.trust-entruempelung-berlin.de/assets/js/rgn-mikrosignale.js?v=20261127d" defer></script>
 <script src="https://angebot.trust-entruempelung-berlin.de/assets/js/klickid.js?v=20261127d" defer></script>
-<script src="https://angebot.trust-entruempelung-berlin.de/assets/js/trust.js?v=20261127d" defer></script>
+<script src="/assets/agentur-angebot/js/trust-kontakt.js" defer></script>
 <script src="https://angebot.trust-entruempelung-berlin.de/assets/js/consent.js?v=20261127d" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.trust-entruempelung-berlin.de/#firma","name":"Trust Entrümpelung Berlin","legalName":"Trust B&M Service UG (haftungsbeschränkt)","url":"https://www.trust-entruempelung-berlin.de/","telephone":"+493023957118","email":"entruempelung@trust-bm-service.de","image":"https://www.trust-entruempelung-berlin.de/assets/agentur-angebot/img/og-entruempelung-berlin.jpg","logo":"https://www.trust-entruempelung-berlin.de/assets/agentur-angebot/img/trust-entruempelung-berlin-logo-112.webp","address":{"@type":"PostalAddress","streetAddress":"Ramlerstr. 2a","postalCode":"13355","addressLocality":"Berlin","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":52.5470522,"longitude":13.3904404},"areaServed":[{"@type":"City","name":"Berlin"},{"@type":"State","name":"Brandenburg"}],"priceRange":"ab 39 € je m³ zzgl. Entsorgung"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wann steht der Preis fest?","acceptedAnswer":{"@type":"Answer","text":"Nach Ihren Fotos nennen wir Ihnen in 2 Minuten einen Richtpreis. Den verbindlichen Festpreis bekommen Sie nach einer kostenlosen Besichtigung, bevor die Räumung beginnt. Genau dieser Betrag steht später auf der Rechnung."}},{"@type":"Question","name":"Wie bekomme ich den Richtpreis in 2 Minuten?","acceptedAnswer":{"@type":"Answer","text":"Sie wählen im Formular kurz aus, was geräumt werden soll, und geben Ihre E-Mail-Adresse an. Noch schneller geht es mit zwei, drei Fotos per WhatsApp. Danach vereinbaren wir die kostenlose Besichtigung."}},{"@type":"Question","name":"Was kostet eine Entrümpelung in Berlin?","acceptedAnswer":{"@type":"Answer","text":"Wir rechnen nach Volumen, der Richtpreis beginnt bei 39 € je Kubikmeter, dazu kommen Entsorgungskosten je nach Abfallart. Wie viel es am Ende wird, hängt außerdem von der Menge, der Etage und dem Weg zum Fahrzeug ab. Fest steht der Preis nach der Besichtigung, und genau der kommt auf die Rechnung."}},{"@type":"Question","name":"Was passiert mit den Sachen aus der Wohnung?","acceptedAnswer":{"@type":"Answer","text":"Wir sortieren vor Ort und bringen alles zu den passenden Entsorgungs- und Wertstoffstellen. Was Sie behalten möchten, stellen wir vorher beiseite. Bei gut erhaltenen Möbeln ist eine Wertanrechnung möglich, je nach Zustand."}},{"@type":"Question","name":"Muss ich am Tag der Räumung dabei sein?","acceptedAnswer":{"@type":"Answer","text":"Nicht zwingend. Viele Kunden übergeben uns den Schlüssel und kommen zur Abnahme. Wir melden uns, wenn die Räume besenrein sind."}},{"@type":"Question","name":"Sind Sie versichert?","acceptedAnswer":{"@type":"Answer","text":"Ja, unser Betrieb ist versichert."}},{"@type":"Question","name":"Wo sind Sie unterwegs?","acceptedAnswer":{"@type":"Answer","text":"In ganz Berlin, also in allen zwölf Bezirken von Spandau bis Marzahn-Hellersdorf, und in Brandenburg, etwa in Potsdam, Falkensee oder Bernau."}}]}</script>
@@ -142,7 +143,7 @@ try{var k=h.getAttribute('data-lstg')||(new URLSearchParams(location.search).get
         <p class="karte-form__titel" id="form-titel">Jetzt anfragen &amp; Preis in 2&nbsp;Minuten erhalten</p>
         <p class="karte-form__stand" aria-live="polite"><span data-schritt-text>Schritt 1 von 5 · Auswahl</span></p>
       </div>
-      <form id="anfrage-form" novalidate aria-labelledby="form-titel">
+      <form id="anfrage-form" method="post" novalidate aria-labelledby="form-titel">
         <!-- Schritt 1 -->
         <fieldset class="schritt is-aktiv" data-schritt="1" data-schritt-name="leistung" data-stand="Auswahl">
           <legend class="schritt__frage">Was soll geräumt werden?</legend>
@@ -156,8 +157,8 @@ try{var k=h.getAttribute('data-lstg')||(new URLSearchParams(location.search).get
           </div>
           <p class="feld__fehler" data-fehler="anliegen" hidden></p>
         </fieldset>
-        <!-- Schritt 2 · 26.11.2026 Kainer-Muster: nur E-Mail, „Weiter“ sendet die Anfrage (Teil-Lead) -->
-        <fieldset class="schritt" data-schritt="2" data-schritt-name="email" data-stand="E-Mail" data-teil hidden>
+
+        <fieldset class="schritt" data-schritt="2" data-schritt-name="email" data-stand="E-Mail" hidden>
           <legend class="schritt__frage">Wohin dürfen wir Ihren Preis schicken?</legend>
           <div class="feld">
             <label for="f-mail">Ihre E-Mail-Adresse <span class="feld__opt">(hierhin schicken wir Ihren Preis)</span></label>
@@ -165,16 +166,15 @@ try{var k=h.getAttribute('data-lstg')||(new URLSearchParams(location.search).get
             <p class="feld__fehler" id="f-mail-fehler" aria-live="assertive" hidden></p>
           </div>
           <div class="hp" aria-hidden="true"><label for="f-hp">Bitte leer lassen</label><input id="f-hp" name="hp_notiz" type="text" tabindex="-1" autocomplete="off"></div>
-          <button type="submit" class="knopf knopf--akzent knopf--voll" data-teil-knopf>Weiter<svg aria-hidden="true"><use href="#i-pfeil"/></svg></button>
-          <p class="ds ds--unter" data-ds-hinweis data-ds-teil>Mit „Weiter“ senden Sie uns Ihre E-Mail-Adresse und Ihre Auswahl. Ihre Anfrage ist damit bei uns, wir antworten per E-Mail. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+          <button type="submit" class="knopf knopf--akzent knopf--voll">Weiter<svg aria-hidden="true"><use href="#i-pfeil"/></svg></button>
+          <p class="ds ds--unter">Ihre Angaben werden beim letzten Schritt gesendet.</p>
           <div class="schritt__fuss">
             <button type="button" class="schritt__zurueck" data-zurueck><svg aria-hidden="true"><use href="#i-zurueck"/></svg>Zurück</button>
           </div>
         </fieldset>
-        <!-- Schritt 3 · Eckdaten, Anfrage ist schon bei Trust -->
+
         <fieldset class="schritt" data-schritt="3" data-schritt-name="menge" data-stand="Menge" hidden>
           <legend class="schritt__frage">Wie viel ist es ungefähr? Grob reicht.</legend>
-          <p class="schritt__ok" data-teil-ok role="status" aria-live="polite" hidden><svg aria-hidden="true"><use href="#i-haken"/></svg>Ihre Anfrage ist bei uns. Mit ein paar kurzen Angaben wird der Preis genauer.</p>
           <div class="kacheln kacheln--vier">
             <label class="kachel"><input type="radio" name="menge" value="wenig" data-text="Ein paar Teile" data-antwort><span class="kachel__in"><svg class="kachel__bild" aria-hidden="true"><use href="#m-1"/></svg><span>Ein paar Teile</span></span></label>
             <label class="kachel"><input type="radio" name="menge" value="raum" data-text="Ein Raum" data-antwort><span class="kachel__in"><svg class="kachel__bild" aria-hidden="true"><use href="#m-2"/></svg><span>Ein Raum</span></span></label>
@@ -197,7 +197,7 @@ try{var k=h.getAttribute('data-lstg')||(new URLSearchParams(location.search).get
             <button type="button" class="schritt__zurueck" data-zurueck><svg aria-hidden="true"><use href="#i-zurueck"/></svg>Zurück</button>
           </div>
         </fieldset>
-        <!-- Schritt 5 · Ergänzung: Name, Telefon freiwillig, PLZ (keine zweite Conversion) -->
+
         <fieldset class="schritt" data-schritt="5" data-schritt-name="kontakt" data-stand="Kontakt" hidden>
           <legend class="schritt__frage">Letzter Schritt zu Ihrem Preis</legend>
           <div class="feld">
@@ -215,8 +215,8 @@ try{var k=h.getAttribute('data-lstg')||(new URLSearchParams(location.search).get
             <input id="f-ort" name="ort" type="text" autocomplete="postal-code">
             <p class="feld__fehler" hidden></p>
           </div>
-          <button type="submit" class="knopf knopf--akzent knopf--voll">Jetzt kostenlos Ihren Preis erhalten<svg aria-hidden="true"><use href="#i-pfeil"/></svg></button>
-          <p class="ds ds--unter" data-ds-erg>Mit dem Absenden ergänzen Sie Ihre Anfrage um Name, PLZ und, falls angegeben, Telefon. Die Telefonnummer nutzen wir nur für Rückfragen zu Ihrer Anfrage. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+          <button type="submit" class="knopf knopf--akzent knopf--voll">Anfrage senden<svg aria-hidden="true"><use href="#i-pfeil"/></svg></button>
+          <p class="ds ds--unter">Mit dem Absenden verarbeiten wir Ihre Angaben zur Bearbeitung Ihrer Anfrage. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
           <p class="sendefehler" data-sendefehler tabindex="-1" hidden>Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: <a href="tel:+493023957118">030 23957118</a>.</p>
           <div class="schritt__fuss">
             <button type="button" class="schritt__zurueck" data-zurueck><svg aria-hidden="true"><use href="#i-zurueck"/></svg>Zurück</button>
@@ -532,7 +532,7 @@ alle.forEach(function(c){var n=c.classList.contains('l-karte--cta')?'cta':c.getA
       <div class="karte-form__kopf" data-vor-senden>
         <p class="karte-form__titel" id="form2-titel">Jetzt anfragen &amp; Preis in 2&nbsp;Minuten erhalten</p>
       </div>
-      <form id="anfrage-form-2" novalidate aria-labelledby="form2-titel">
+      <form id="anfrage-form-2" method="post" novalidate aria-labelledby="form2-titel">
         <fieldset class="schritt is-aktiv" data-schritt="1" data-schritt-name="kontakt">
           <legend class="schritt__frage">Was soll geräumt werden?</legend>
           <div class="kacheln kacheln--zeilen">
